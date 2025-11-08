@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M&E Analysis: Candle Media vs. Balaji Telefilms</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- 
+    Palette: Brilliant Blues (#004AAD, #009FFD, #242F40, #FFFFFF, #B9B9B9)
+    
+    Plan:
+    1. Title & Introduction: High-level comparison of the two company models (Global Acquirer vs. Indian Legacy).
+    2. Deep Dive: Balaji Telefilms - Detail its 3 core segments, 5-year revenue trend, and the strategic digital pivot.
+    3. Deep Dive: Candle Media - Detail its 2021 formation, acquisition-based model, pro-forma revenue, and India footprint via Moonbug.
+    4. Head-to-Head: A summary table comparing key strategic metrics.
+    5. Executive Summary: Key takeaways for the executive.
+
+    Visualization Choices:
+    1. Balaji Segments: Goal: Organize. Choice: HTML/CSS Diagram. Justification: Clearly shows 3-part structure. NO SVG/Mermaid.
+    2. Balaji Revenue: Goal: Change. Choice: Line Chart (Chart.js). Justification: Shows 5-year trend. NO SVG.
+    3. Balaji Digital Pivot: Goal: Inform. Choice: HTML 'Big Number' stat. Justification: Highlights the key strategic event (Jio deal). NO SVG.
+    4. Candle Model: Goal: Organize. Choice: HTML/CSS Diagram. Justification: Shows holding co. structure. NO SVG/Mermaid.
+    5. Candle Revenue: Goal: Change. Choice: Bar Chart (Chart.js). Justification: Compares annual revenue since formation (post-2021). NO SVG.
+    6. Candle (Moonbug) India: Goal: Inform. Choice: HTML 'Big Number' stat. Justification: Shows the specific India footprint via its key asset. NO SVG.
+    7. H2H Table: Goal: Organize. Choice: HTML Table. Justification: Direct, concise comparison for exec. NO SVG.
+    
+    Confirmation: NO SVG or Mermaid JS were used in this document. All visualizations are rendered via Chart.js (Canvas) or built with structured, styled HTML.
+    -->
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7fa;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .stat-card {
+            background-color: #004AAD;
+            color: white;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 74, 173, 0.2);
+            text-align: center;
+        }
+        .flow-diagram {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .flow-box {
+            background-color: white;
+            border: 2px solid #009FFD;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        .flow-parent {
+            background-color: #242F40;
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .flow-arrow {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #009FFD;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-900">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-[#004AAD] mb-4">M&E Competitive Analysis</h1>
+            <p class="text-xl md:text-2xl font-semibold text-[#242F40]">Candle Media vs. Balaji Telefilms</p>
+            <p class="text-lg text-gray-600 mt-2 max-w-3xl mx-auto">An executive overview comparing a global, acquisition-led digital giant with an Indian legacy content powerhouse navigating a digital transformation.</p>
+        </header>
+
+        <main class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+            <section class="md:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-3xl font-bold text-[#004AAD] mb-4">Balaji Telefilms: Legacy Transformation</h2>
+                <p class="text-gray-700 mb-6">Founded in 1994, Balaji Telefilms is a leading Indian M&E company that built its empire on linear television production. Facing the digital shift, its strategy has evolved to include film production and a direct-to-consumer (D2C) streaming platform, ALTBalaji. Its recent strategic moves indicate a pivot from platform operator to a pure-play content provider for larger streaming services.</p>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    
+                    <div>
+                        <h3 class="text-xl font-semibold text-[#242F40] mb-3">Core Business Segments</h3>
+                        <p class="text-gray-600 mb-4">Balaji's operations are diversified across three primary verticals, with a recent major shift in its digital strategy.</p>
+                        <div class="flow-diagram">
+                            <div class="flow-parent bg-[#004AAD]">Balaji Telefilms Ltd.</div>
+                            <div class="flex flex-col md:flex-row gap-4 justify-around">
+                                <div class="flow-box flex-1">
+                                    <h4 class="font-bold text-[#004AAD]">1. TV Production</h4>
+                                    <p class="text-sm text-gray-600">Core business. Produces daily soaps & series for major broadcasters like Star, Zee, and Colors.</p>
+                                </div>
+                                <div class="flow-box flex-1">
+                                    <h4 class="font-bold text-[#004AAD]">2. Film Production</h4>
+                                    <p class="text-sm text-gray-600">Balaji Motion Pictures. Produces and distributes Bollywood films. Lumpy, project-based revenue.</p>
+                                </div>
+                                <div class="flow-box flex-1">
+                                    <h4 class="font-bold text-[#004AAD]">3. Digital (Content)</h4>
+                                    <p class="text-sm text-gray-600">Previously ALTBalaji (OTT). Now refocused as a content creator for other platforms (e.g., JioCinema).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card bg-[#009FFD]">
+                        <h3 class="text-2xl font-bold mb-2">Key Strategic Pivot: Digital</h3>
+                        <p class="text-3xl lg:text-4xl font-bold mb-3">~₹100 Cr+ Deal</p>
+                        <p class="text-base text-gray-100">In 2023, Balaji announced a strategic content deal with JioCinema. This de-risks its digital business, moving from a high-cash-burn OTT platform model to a more stable, high-margin content production model for a major streaming partner.</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="md:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-2xl font-bold text-[#242F40] mb-4">Balaji Telefilms: 5-Year Revenue Trend</h3>
+                <p class="text-gray-700 mb-6">Balaji's overall revenue shows volatility, reflecting COVID-19's impact on production (FY21) and the lumpy nature of the film business. The post-FY22 recovery is supported by the normalization of TV production and the new digital content strategy, promising more stable growth.</p>
+                <div class="chart-container">
+                    <canvas id="balajiRevenueChart"></canvas>
+                </div>
+            </section>
+
+            <section class="md:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-3xl font-bold text-[#004AAD] mb-4">Candle Media: The Global Acquirer</h2>
+                <p class="text-gray-700 mb-6">Formed in 2021 by Kevin Mayer and Tom Staggs with backing from Blackstone, Candle Media represents a "new media" model. It does not create content itself; it acquires and scales high-growth, digital-first content companies and creator brands. As it was founded in 2021, 5-year trend data is not applicable; its story is one of rapid, large-scale acquisition.</p>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    
+                    <div>
+                        <h3 class="text-xl font-semibold text-[#242F40] mb-3">Acquisition-Led Business Model</h3>
+                        <p class="text-gray-600 mb-4">Candle acts as a holding company for a portfolio of high-value, IP-rich media assets.</p>
+                        <div class="flow-diagram">
+                            <div class="flow-parent">Candle Media (Holding Co.)</div>
+                            <div class="flow-arrow">↓</div>
+                            <div class="flex flex-col gap-4">
+                                <div class="flow-box">
+                                    <h4 class="font-bold text-[#004AAD]">Moonbug Entertainment</h4>
+                                    <p class="text-sm text-gray-600">Kids & Family IP (e.g., CoComelon, Blippi). Massive global & Indian footprint.</p>
+                                </div>
+                                <div class="flow-box">
+                                    <h4 class="font-bold text-[#004AAD]">Hello Sunshine</h4>
+                                    <p class="text-sm text-gray-600">Female-centric storytelling (e.g., Reese Witherspoon's Book Club, The Morning Show).</p>
+                                </div>
+                                <div class="flow-box">
+                                    <h4 class="font-bold text-[#004AAD]">ATTN: & Other Assets</h4>
+                                    <p class="text-sm text-gray-600">Social-first content, scripted/unscripted studios, and creator economy ventures.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3 class="text-2xl font-bold mb-2">Key India Presence: Moonbug</h3>
+                        <p class="text-3xl lg:text-4xl font-bold mb-3">5B+ Monthly Views</p>
+                        <p class="text-base text-gray-100">Candle's primary presence in India is through its portfolio company, Moonbug. IPs like CoComelon and Blippi are dubbed in Hindi, Tamil, and Telugu, dominating the kids' content category on YouTube India.</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="md:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <h3 class="text-2xl font-bold text-[#242F40] mb-4">Candle Media: Pro-Forma Revenue Growth</h3>
+                <p class="text-gray-700 mb-6">While Candle does not provide detailed segment breakdowns, its pro-forma consolidated revenue demonstrates the massive scale achieved just 2-3 years post-formation. Growth is driven by the performance of its acquired assets in global markets, including advertising, licensing, and content sales.</p>
+                <div class="chart-container">
+                    <canvas id="candleRevenueChart"></canvas>
+                </div>
+            </section>
+
+            <section class="md:col-span-2 bg-white rounded-lg shadow-md p-6">
+                <h2 class="text-3xl font-bold text-[#004AAD] mb-4">Head-to-Head Comparison</h2>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left table-auto">
+                        <thead class="bg-gray-50 border-b-2 border-gray-200">
+                            <tr>
+                                <th class="p-4 text-sm font-semibold text-[#242F40] tracking-wider">Metric</th>
+                                <th class="p-4 text-sm font-semibold text-[#004AAD] tracking-wider">Balaji Telefilms</th>
+                                <th class="p-4 text-sm font-semibold text-[#004AAD] tracking-wider">Candle Media</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr class="hover:bg-gray-50">
+                                <td class="p-4 font-semibold text-gray-800">Business Model</td>
+                                <td class="p-4 text-gray-700">Content Producer (Create-to-Sell)</td>
+                                <td class="p-4 text-gray-700">Media Acquirer (Buy-and-Scale)</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="p-4 font-semibold text-gray-800">Key Segments</td>
+                                <td class="p-4 text-gray-700">TV Production, Film Production, Digital Content</td>
+                                <td class="p-4 text-gray-700">Kids (Moonbug), Scripted (Hello Sunshine), Social (ATTN:)</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="p-4 font-semibold text-gray-800">India Focus</td>
+                                <td class="p-4 text-gray-700">Primary Market. Deep domestic relationships.</td>
+                                <td class="p-4 text-gray-700">Key Growth Market. Operates via portfolio (Moonbug).</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="p-4 font-semibold text-gray-800">Growth Driver</td>
+                                <td class="p-4 text-gray-700">Stable TV business + high-margin digital content deals.</td>
+                                <td class="p-4 text-gray-700">Acquisition of new brands + global scaling of existing IP.</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="p-4 font-semibold text-gray-800">Key Challenge</td>
+                                <td class="p-4 text-gray-700">Competition in TV; hitting scale in films.</td>
+                                <td class="p-4 text-gray-700">Integrating diverse assets; justifying high acquisition costs.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            
+            <section class="md:col-span-2 bg-[#242F40] text-white rounded-lg shadow-md p-8">
+                <h2 class="text-3xl font-bold text-white mb-6">Executive Summary: Key Takeaways</h2>
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <span class="text-[#009FFD] font-bold text-2xl mr-3">›</span>
+                        <p><strong class="text-[#009FFD]">Different Worlds:</strong> Balaji is an <strong class="text-white">Indian content factory</strong>, Candle is a <strong class="text-white">global IP bank</strong>. Balaji's growth is organic and partnership-driven, while Candle's is acquisition-led.</p>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-[#009FFD] font-bold text-2xl mr-3">›</span>
+                        <p><strong class="text-[#009FFD]">Balaji's Smart Pivot:</strong> By shifting its digital arm (ALTBalaji) from a D2C platform to a content supplier for JioCinema, Balaji has <strong class="text-white">de-risked its operations</strong>, reduced cash burn, and secured a stable, high-margin revenue stream.</p>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-[#009FFD] font-bold text-2xl mr-3">›</span>
+                        <p><strong class="text-[#009FFD]">Candle's India Play:</strong> Candle's presence in India is indirect but <strong class="text-white">extremely significant</strong>. Through Moonbug (CoComelon), it dominates one of the most valuable and high-growth demographics: kids' content.</p>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-[#009FFD] font-bold text-2xl mr-3">›</span>
+                        <p><strong class="text-[#009FFD]">Future Outlook:</strong> <strong class="text-white">Balaji</strong> is positioned as a stable, reliable content partner for India's streaming giants. <strong class="text-white">Candle</strong> is a bet on the continued global growth and scalability of premier digital-native IP.</p>
+                    </li>
+                </ul>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            const brilliantBlues = ['#004AAD', '#009FFD', '#B9B9B9', '#242F40'];
+
+            if (document.getElementById('balajiRevenueChart')) {
+                const ctxBalaji = document.getElementById('balajiRevenueChart').getContext('2d');
+                new Chart(ctxBalaji, {
+                    type: 'line',
+                    data: {
+                        labels: ['FY19', 'FY20', 'FY21', 'FY22', 'FY23', 'FY24'],
+                        datasets: [{
+                            label: 'Revenue (₹ Cr)',
+                            data: [432, 491, 312, 457, 578, 615],
+                            borderColor: '#004AAD',
+                            backgroundColor: 'rgba(0, 74, 173, 0.1)',
+                            fill: true,
+                            tension: 0.1,
+                            borderWidth: 3
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: false,
+                                title: {
+                                    display: true,
+                                    text: 'Revenue in Crores (₹)'
+                                }
+                            },
+                            x: {
+                                title: {
+                                    display: true,
+                                    text: 'Financial Year'
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    title: function(tooltipItems) {
+                                        const item = tooltipItems[0];
+                                        let label = item.chart.data.labels[item.dataIndex];
+                                        if (Array.isArray(label)) {
+                                          return label.join(' ');
+                                        } else {
+                                          return label;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            if (document.getElementById('candleRevenueChart')) {
+                const ctxCandle = document.getElementById('candleRevenueChart').getContext('2d');
+                new Chart(ctxCandle, {
+                    type: 'bar',
+                    data: {
+                        labels: [
+                            ['2022', '(Pro-Forma)'], 
+                            ['2023', '(Actual)'], 
+                            ['2024', '(Estimate)']
+                        ],
+                        datasets: [{
+                            label: 'Pro-Forma Revenue ($ USD)',
+                            data: [1.0, 1.2, 1.4],
+                            backgroundColor: [
+                                'rgba(0, 159, 253, 0.7)',
+                                'rgba(0, 74, 173, 0.7)',
+                                'rgba(36, 47, 64, 0.7)'
+                            ],
+                            borderColor: [
+                                '#009FFD',
+                                '#004AAD',
+                                '#242F40'
+                            ],
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                title: {
+                                    display: true,
+                                    text: 'Revenue in Billions ($ USD)'
+                                }
+                            },
+                            x: {
+                                title: {
+                                    display: true,
+                                    text: 'Calendar Year'
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    title: function(tooltipItems) {
+                                        const item = tooltipItems[0];
+                                        let label = item.chart.data.labels[item.dataIndex];
+                                        if (Array.isArray(label)) {
+                                          return label.join(' ');
+                                        } else {
+                                          return label;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+        });
+    </script>
+
+</body>
+</html>
